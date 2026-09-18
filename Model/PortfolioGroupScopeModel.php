@@ -5,9 +5,9 @@ namespace Kanboard\Plugin\Bigboard\Model;
 use Kanboard\Core\Base;
 
 /**
- * Optional read-only bridge to PortfolioDashboard project groups.
+ * Optional read-only bridge to AgentStack project groups.
  *
- * Bigboard remains usable on installations without PortfolioDashboard. The
+ * Bigboard remains usable on installations without AgentStack. The
  * bridge deliberately consumes its public grouping response and then applies
  * Bigboard's already-authorized project IDs, so a group view cannot reveal a
  * project that the current user cannot access.
@@ -21,7 +21,7 @@ final class PortfolioGroupScopeModel extends Base
             return array();
         }
 
-        $portfolioModelClass = '\\Kanboard\\Plugin\\PortfolioDashboard\\Model\\PortfolioProjectModel';
+        $portfolioModelClass = '\\Kanboard\\Plugin\\AgentStack\\Model\\PortfolioProjectModel';
         if (! class_exists($portfolioModelClass)) {
             return array();
         }
@@ -29,7 +29,7 @@ final class PortfolioGroupScopeModel extends Base
         try {
             $grouping = (new $portfolioModelClass($this->container))->getProjectGrouping();
         } catch (\Throwable $exception) {
-            // A partially installed PortfolioDashboard must not prevent the
+            // A partially installed AgentStack must not prevent the
             // independent Bigboard plugin from rendering its native view.
             return array();
         }
