@@ -1,4 +1,8 @@
 $(document).ready(function() {
+    // scope switcher : use a delegated handler so the CSP can stay strict
+    $('body').on('change', '#bigboard-portfolio-scope', function() {
+        window.location.href = this.value;
+    });
     // select : clear all
     $('body').on('click', '#clearAll', function() {
         $("input[type='checkbox']:checked").click();

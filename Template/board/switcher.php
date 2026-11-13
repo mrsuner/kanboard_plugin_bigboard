@@ -4,7 +4,7 @@
 			<?php if (! empty($portfolio_scopes)): ?>
 			<li class="bigboard-portfolio-scope">
 				<label for="bigboard-portfolio-scope"><?= t('Portfolio group') ?></label>
-				<select id="bigboard-portfolio-scope" onchange="window.location.href=this.value">
+				<select id="bigboard-portfolio-scope">
 					<option value="<?= $this->text->e($this->url->href('Bigboard', 'index', array('plugin' => 'Bigboard', 'scope' => 'selected'))) ?>" <?= $scope['key'] === 'selected' ? 'selected' : '' ?>><?= t('Selected projects') ?></option>
 					<?php foreach ($portfolio_scopes as $portfolio_scope): ?>
 						<option value="<?= $this->text->e($this->url->href('Bigboard', 'index', array('plugin' => 'Bigboard', 'scope' => $portfolio_scope['key']))) ?>" <?= $scope['key'] === $portfolio_scope['key'] ? 'selected' : '' ?>><?= $this->text->e($portfolio_scope['name']) ?> (<?= count($portfolio_scope['project_ids']) ?>)</option>
